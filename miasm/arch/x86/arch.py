@@ -4342,7 +4342,7 @@ addop("cvttps2dq",[bs8(0x0f), bs8(0x5b), pref_f3]
 addop("cvttps2pi",[bs8(0x0f), bs8(0x2c), no_xmm_pref]
       + rmmod(mm_reg, rm_arg_xmm_m64))
 addop("cvttsd2si",[bs8(0x0f), bs8(0x2c), pref_f2]
-      + rmmod(reg, rm_arg_xmm_m64))
+      + rmmod(reg_modrm, rm_arg_xmm_m64))
 addop("cvttss2si",[bs8(0x0f), bs8(0x2c), pref_f3]
       + rmmod(reg, rm_arg_xmm_m32))
 
