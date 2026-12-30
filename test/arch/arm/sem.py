@@ -521,6 +521,18 @@ class TestARMSemantic(unittest.TestCase):
         self.assertEqual(compute('TST   R2, R3', {R2: 0x80000000, R3: 0x80000001}), {zf: 0x0, R2: 0x80000000, nf: 0x1, R3: 0x80000001})
         self.assertEqual(compute('TST   R2, R3', {R2: 0x80000001, R3: 0x80000000}), {zf: 0x0, R2: 0x80000001, nf: 0x1, R3: 0x80000000})
 
+    def test_extend_rotated(self):
+        self.assertEqual(
+            compute('UXTB R4, R5', {R5: 0x81928384, }), {R4: 0x84, R5: 0x81928384, })
+        self.assertEqual(
+            compute('UXTB R4, R5 ROR 0x8', {R5: 0x81928384, }), {R4: 0x83, R5: 0x81928384, })
+        self.assertEqual(
+            compute('UXTH R4, R5 ROR 0x10', {R5: 0x81928384, }), {R4: 0x8192, R5: 0x81928384, })
+        self.assertEqual(
+            compute('SXTB R4, R5 ROR 0x10', {R5: 0x81928384, }), {R4: 0xFFFFFF92, R5: 0x81928384, })
+        self.assertEqual(
+            compute('SXTH R4, R5 ROR 0x18', {R5: 0x81928384, }), {R4: 0xFFFF8481, R5: 0x81928384, })
+
     def test_UMUL(self):
         self.assertEqual(compute('UMULL R1, R2, R4, R5', {R4: 0x0, R5: 0x0}), {R1: 0x0, R2: 0x0, R4: 0x0, R5: 0x0})
         self.assertEqual(compute('UMULL R0, R1, R2, R3', {R2: 0x1, R3: 0x80808080}), {R0: 0x80808080, R1: 0x0, R2: 0x1, R3: 0x80808080})
