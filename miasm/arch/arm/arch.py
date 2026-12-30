@@ -1638,27 +1638,6 @@ immedL = bs(l=4, cls=(arm_immed, m_arg), fname='immedL')
 hb = bs(l=1)
 
 
-class armt2_rot_rm(arm_arg):
-    parser = shift_off
-    def decode(self, v):
-        r = self.parent.rm.expr
-        if v == 00:
-            e = r
-        else:
-            raise NotImplementedError('rotation')
-        self.expr = e
-        return True
-    def encode(self):
-        e = self.expr
-        if isinstance(e, ExprId):
-            self.value = 0
-        else:
-            raise NotImplementedError('rotation')
-        return True
-
-rot_rm = bs(l=2, cls=(armt2_rot_rm,), fname="rot_rm")
-
-
 class arm_mem_rn_imm(arm_arg):
     parser = deref
     def decode(self, v):
@@ -1821,11 +1800,6 @@ armop("blx", [fix_cond, bs('101'), lowb, offs_blx], [offs_blx])
 armop("clz", [bs('00010110'), bs('1111'), rd, bs('1111'), bs('0001'), rm], [rd, rm])
 armop("qadd", [bs('00010000'), rn, rd, bs('0000'), bs('0101'), rm], [rd, rm, rn])
 
-armop("uxtb", [bs('01101110'), bs('1111'), rd, rot_rm, bs('00'), bs('0111'), rm_noarg])
-armop("uxth", [bs('01101111'), bs('1111'), rd, rot_rm, bs('00'), bs('0111'), rm_noarg])
-armop("sxtb", [bs('01101010'), bs('1111'), rd, rot_rm, bs('00'), bs('0111'), rm_noarg])
-armop("sxth", [bs('01101011'), bs('1111'), rd, rot_rm, bs('00'), bs('0111'), rm_noarg])
-
 armop("rev", [bs('01101011'), bs('1111'), rd, bs('1111'), bs('0011'), rm])
 armop("rev16", [bs('01101011'), bs('1111'), rd, bs('1111'), bs('1011'), rm])
 
@@ -1987,6 +1961,10 @@ armop("ubfx", [bs('0111111'), widthm1, rd, lsb, bs('101'), rn], [rd, rn, lsb, wi
 
 armop("bfc", [bs('0111110'), widthm1, rd, lsb, bs('001'), bs('1111')], [rd, lsb, widthm1])
 
+armop("uxtb", [bs('01101110'), bs('1111'), rd, rot2, bs('000111'), rm_rot2], [rd, rm_rot2])
+armop("uxth", [bs('01101111'), bs('1111'), rd, rot2, bs('000111'), rm_rot2], [rd, rm_rot2])
+armop("sxtb", [bs('01101010'), bs('1111'), rd, rot2, bs('000111'), rm_rot2], [rd, rm_rot2])
+armop("sxth", [bs('01101011'), bs('1111'), rd, rot2, bs('000111'), rm_rot2], [rd, rm_rot2])
 armop("uxtab", [bs('01101110'), rn_nopc, rd, rot2, bs('000111'), rm_rot2], [rd, rn_nopc, rm_rot2])
 
 armop("pkhbt", [bs('01101000'), rn, rd, rot5, bs('001'), rm_rot5_lsl], [rd, rn, rm_rot5_lsl])
